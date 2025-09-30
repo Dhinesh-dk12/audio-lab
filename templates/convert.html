@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Conversion</title>
+</head>
+<body>
+    <header></header>
+    <main>
+        <h1>What Is Audio Conversion in Audio Lab</h1>
+        <p>
+            Audio Lab Is Convert Audio In Varius Formats Like AC3, EAC3 and MP3.
+        </p>
+        <h2>Convert Audio</h2>
+        <form action="/convert" method="post" enctype="multipart/form-data" name="conversionForm" id="conversionForm">
+            <label for="file chooser">Select File To Convert</label>
+            <div id="fileChooser" name="fileChooser">
+                <input type="file" name="fileName" id="fileName" aria-label="Select File">
+            </div>
+            <label for="format">Select Format To Convert</label>
+            <div id="format" name="format">
+                <select name="fileFormat" id="fileFormat" onchange="updateChannelOptions()">
+                    <option value="">--Select--</option>
+                    <option value="ac3">ac3</option>
+                    <option value="eac3">eac3</option>
+                    <option value="flac">flac</option>
+                    <option value="mp3">mp3</option>
+                </select>
+            </div>
+            <br><br>
+            <label for="bitrate">Select Bitrate To Convert</label>
+            <div id="bitrate" name="bitrate">
+                <select name="fileBitrate" id="fileBitrate">
+                    <option value="">--Select Format First--</option>
+                </select>
+            </div>
+            <label for="channelSelection">Select a Audio Channel</label>
+            <div id="channelSelection" name="channelSelection">
+                <select name="audioChannel" id="audioChannel">
+                    <option value="">-- Select Audio Channel --</option>
+                </select>
+            </div>
+            <label for="audioSampleRate">Select Audio Sample Rate</label>
+            <div id="audioSampleRate" name="audioSampleRate">
+                <select name="sampleRate" id="sampleRate">
+                    <option value="32000">32000kHz</option>
+                    <option value="44100">44100kHz</option>
+                    <option value="48000">48000kHz</option>
+                </select>
+            </div>
+            <button type="submit" name="convertButton" value="convertBTN">Convert Audio</button>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='convert script.js') }}"></script>
+</body>
+</html>

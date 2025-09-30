@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Download</title>
+    <style>
+        #file-info {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="status">your file is converting, please weight</div>
+    <div id="download" style="display:none;">
+        <h1>download file</h1>
+        your file is converted successfully. it is ready for download. <br>
+    <a id="downloadLink" href="">Download File</a>
+    </div>
+    <div>
+        <button id="toggle-btn" onclick="toggleInfo()">Show Info</button>
+        <div id="file-info">
+            <p><b>File Name:</b> {{ file_info.name }}</p>
+            <p><b>File Size:</b> {{ file_info.size }}</p>
+            <p><b>Format:</b> {{ file_info.format }}</p>
+        </div>
+    </div>
+    <script>
+        const filename = "{{ filename }}";
+
+        function checkStatus() {
+            fetch(`/check/${filename}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.ready) {
+                        document.getElementById("status").style.display = "none";
+                        document.getElementById("download").style.display = "block";
+                        document.getElementById("downloadLink").href = `/download/${filename}`;
+                    } else {
+                        setTimeout(checkStatus, 2000);
+                    }
+                });
+        }
+
+        checkStatus();
+
+        function toggleInfo() {
+            let infoBox = document.getElementById("file-info");
+            let btn = document.getElementById("toggle-btn");
+
+            if (infoBox.style.display === "none") {
+                infoBox.style.display = "block";
+                btn.innerText = "Hide Info";
+            } else {
+                infoBox.style.display = "none";
+                btn.innerText = "Show Info";
+            }
+        }
+    </script>
+</body>
+</html>
